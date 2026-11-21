@@ -59,3 +59,19 @@
     :val mic_volume
     :onchange "pamixer --default-source --set-volume {}"
     :icon ""))
+
+; Finestra Calendario
+(defwindow calendar_bar
+  :monitor 0
+  :geometry (geometry :x "0px"
+                      :y "8px"
+                      :width "290px"
+                      :height "230px"
+                      :anchor "top center")
+  :stacking "fg"
+  :exclusive false
+  (box :class "calendar-container" :orientation "v" :space-evenly false
+    (calendar :class "cal"
+              :show-details true
+              :show-heading true
+              :show-day-names true)))

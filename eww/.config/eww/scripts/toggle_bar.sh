@@ -47,20 +47,43 @@ mic)
   echo $! >/tmp/eww-mic-timer.pid
   ;;
 
+#calendar)
+#  if eww active-windows | grep -q "*calendar_bar"; then
+#    eww close calendar_bar
+#    [ -f /tmp/eww-calendar-timer.pid ] && kill $(cat /tmp/eww-calendar-timer.pid) 2>/dev/null
+#    exit 0
+#  fi
+
+#  eww open calendar_bar
+
+#  (
+#    sleep 10 # Calendario resta aperto 10 secondi
+#    eww close calendar_bar 2>/dev/null
+#  ) &
+
+#  echo $! >/tmp/eww-calendar-timer.pid
+#  ;;
+
 calendar)
-  if eww active-windows | grep -q "*calendar_bar"; then
+  if eww active-windows | grep -q "^calendar_bar:"; then
     eww close calendar_bar
-    [ -f /tmp/eww-calendar-timer.pid ] && kill $(cat /tmp/eww-calendar-timer.pid) 2>/dev/null
+    [ -f /tmp/eww-calendar-timer.pid ] && kill "$(cat /tmp/eww-calendar-timer.pid)" 2>/dev/null
+    rm -f /tmp/eww-calendar-timer.pid
     exit 0
   fi
+
+  # Kill any leftover auto-close timer before opening
+  [ -f /tmp/eww-calendar-timer.pid ] && kill "$(cat /tmp/eww-calendar-timer.pid)" 2>/dev/null
 
   eww open calendar_bar
 
   (
-    sleep 10 # Calendario resta aperto 10 secondi
+    sleep 10
     eww close calendar_bar 2>/dev/null
+    rm -f /tmp/eww-calendar-timer.pid
   ) &
 
   echo $! >/tmp/eww-calendar-timer.pid
   ;;
+
 esac

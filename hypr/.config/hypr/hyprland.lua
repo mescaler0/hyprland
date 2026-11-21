@@ -50,6 +50,24 @@ local menu = "rofi"
 -- exec-once = $terminal
 -- exec-once = nm-applet &
 
+hl.on("hyprland.start", function()
+	-- Bars and Notifications
+	hl.exec_cmd("waybar")
+	hl.exec_cmd("dunst")
+	hl.exec_cmd("hypridle")
+
+	-- Wallpapers (use whichever swww/awww daemon you active use)
+	hl.exec_cmd("swww-daemon")
+	hl.exec_cmd("awww-daemon")
+
+	-- Clipboard managers
+	hl.exec_cmd("wl-paste --type text --watch cliphist store")
+	hl.exec_cmd("wl-clip-persist --clipboard regular")
+
+	-- Custom scripts
+	hl.exec_cmd("~/dotfiles/scripts/.local/bin/silence-and-cool")
+end)
+
 --############################
 --## ENVIRONMENT VARIABLES ###
 --############################
@@ -85,7 +103,10 @@ hl.env("HYPRCURSOR_SIZE", "24")
 
 -- Import colori da wallust
 -- Source: ~/.config/hypr/colors.conf — convert this file to Lua and ensure it is on Lua's package.path.
-require("colors")
+-- require("colors") = Update Wallust to generate colors.lua natively
+-- If you want a pure Lua setup, update your Wallust template (~/.config/wallust/wallust.toml and its template file) to output valid Lua variables into ~/.config/hypr/colors.lua, then trigger Wallust once to generate the file.
+
+dofile(os.getenv("HOME") .. "/.config/hypr/colors.lua")
 
 hl.curve("easeOutQuint", { type = "bezier", points = { { 0.23, 1 }, { 0.32, 1 } } })
 hl.curve("easeInOutCubic", { type = "bezier", points = { { 0.65, 0.05 }, { 0.36, 1 } } })
@@ -345,8 +366,14 @@ hl.config({
 		--    col.active_border = rgba(33ccffee) rgba(00ff99ee) 45deg
 		--    col.inactive_border = rgba(595959aa)
 		-- Bordi dinamici con wallust
+		--col = {
+		--	active_border = color4 .. " " .. color5 .. " 45deg",
+		--	inactive_border = color8,
 		col = {
-			active_border = color4 .. " " .. color5 .. " 45deg",
+			active_border = {
+				colors = { color4, color5 },
+				angle = 45,
+			},
 			inactive_border = color8,
 		},
 		-- Set to true enable resizing windows by clicking and dragging on borders and gaps
@@ -378,7 +405,7 @@ hl.config({
 	},
 	-- https://wiki.hypr.land/Configuring/Variables/#animations
 	animations = {
-		enabled = "yes, please :)",
+		enabled = true,
 		-- Default curves, see https://wiki.hypr.land/Configuring/Animations/#curves
 		--        NAME,           X0,   Y0,   X1,   Y1
 		-- Default animations, see https://wiki.hypr.land/Configuring/Animations/
@@ -480,13 +507,13 @@ hl.config({
 	-- Hyprland-run windowrule
 })
 
-hl.on("hyprland.start", function()
-	hl.exec_cmd("waybar")
-	hl.exec_cmd("swww-daemon")
-	hl.exec_cmd("awww-daemon")
-	hl.exec_cmd("dunst")
-	hl.exec_cmd("hypridle")
-	hl.exec_cmd("wl-paste --type text --watch cliphist store")
-	hl.exec_cmd("wl-clip-persist --clipboard regular")
-	hl.exec_cmd("~/dotfiles/scripts/.local/bin/silence-and-cool")
-end)
+-- hl.on("hyprland.start", function()
+--	hl.exec_cmd("waybar")
+--	hl.exec_cmd("swww-daemon")
+--	hl.exec_cmd("awww-daemon")
+--	hl.exec_cmd("dunst")
+--	hl.exec_cmd("hypridle")
+--	hl.exec_cmd("wl-paste --type text --watch cliphist store")
+--	hl.exec_cmd("wl-clip-persist --clipboard regular")
+--	hl.exec_cmd("~/dotfiles/scripts/.local/bin/silence-and-cool")
+-- end)

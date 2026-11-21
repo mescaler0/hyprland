@@ -1,4 +1,3 @@
-cat > ~/dotfiles/.gitignore << 'EOF'
 # Generated files (by wallust)
 hyprland/.config/hypr/colors.conf
 waybar/.config/waybar/colors.css
@@ -14,6 +13,8 @@ hyprlock/.config/hypr/hyprlock.conf
 # Backup
 backup/
 *-backup-*/
+*.backup
+*_backup
 
 # Thumbnails
 rofi/.cache/
@@ -24,5 +25,3 @@ rofi/.cache/
 # OS files
 .DS_Store
 Thumbs.db
-eww/.config/eww/eww.scss
-eww/.config/eww/eww.scss.backup

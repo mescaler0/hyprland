@@ -11,6 +11,7 @@ alpha = 95
 [templates]
 # Template per ogni applicazione
 hyprland = { template = "hyprland.conf", target = "~/.config/hypr/colors.conf" }
+hypr-lua = { template = "colors-hyprland.lua", target = "~/.config/hypr/colors.lua" }
 waybar = { template = "waybar.css", target = "~/.config/waybar/colors.css" }
 rofi = { template = "rofi.rasi", target = "~/.config/rofi/colors.rasi" }
 kitty = { template = "kitty.conf", target = "~/.config/kitty/colors.conf" }
